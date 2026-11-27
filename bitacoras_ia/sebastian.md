@@ -1,0 +1,133 @@
+# Bitácora de IA Sebastián Gutiérrez Rodríguez
+
+## Proyecto final de Cálculo Diferencial 2026-II · Dengue en el Meta
+
+## Entrada 1 — 19 de noviembre de 2026
+
+**Herramienta:** Claude
+
+**Para qué la usé:**
+
+Entender qué pedía el hito H1, decidir el periodo de estudio y organizar el trabajo del equipo.
+
+**Qué hice yo antes de preguntar:**
+
+Leí el enunciado del proyecto. Busqué cuándo es la temporada de lluvias en el Meta (marzo a noviembre, más fuerte en mayo y junio) y cuántos casos de dengue tenía el Meta en 2026.
+
+**Qué le pregunté:**
+
+* Qué había que entregar para el H1.
+* Que me pasara mi idea de la curva a un boceto para copiarlo a la hoja.
+* Qué periodo de semanas era mejor usar.
+* Cómo repartir el trabajo.
+
+**Qué acepté:**
+
+* Usar curvas continuas y no barras, porque el modelo es una función que vamos a derivar.
+* La regla de que la altura de C′ en una semana es la pendiente de C en esa semana.
+* Anotar con honestidad lo que ya sabíamos antes de dibujar (el total aproximado de casos).
+* La propuesta de estudiar las semanas 1 a 44 y comprobar cortando en la 40, por los rezagos en la notificación. La llevé al grupo y todos la aprobamos.
+
+**Qué corregí o rechacé:**
+
+* La forma de la curva y la semana 48 como la de mayor crecimiento las decidí yo, con mi razonamiento sobre las lluvias. La IA me hizo preguntas, pero no me dio la respuesta.
+* Al principio pensé en decir que la curva empezaba "decreciente", y la IA me corrigió: los casos acumulados nunca bajan.
+* Al revisar mi dibujo vimos que después de la semana 48 C(t) no era coherente con C′(t): si C′ baja, C debería aplanarse. Dejamos la predicción como la hicimos y la incoherencia quedó registrada en la bitácora de decisiones para analizarla en P6.
+* De la lista de bases de datos del monitor, descartamos las que no son de Colombia o no tienen datos de dengue.
+
+**Qué aprendí:**
+
+* Cuando C′ disminuye, C sigue creciendo, pero más despacio.
+* Los casos acumulados nunca pueden disminuir, porque eso sería un valor ilegal.
+* Las últimas semanas de los boletines pueden estar incompletas porque hay casos que se reportan tarde.
+
+## Entrada 2 — 26 de noviembre de 2026
+
+**Herramienta:** Claude
+
+**Para qué la usé:**
+
+Entender qué cambiaba en el proyecto al pasar de 2026 a 2025 (recomendación del monitor), y armar el argumento del fenómeno para P3.
+
+**Qué hice yo antes de preguntar:**
+
+Le pedí a Nicol que comparara 2024 y 2025 con los mismos filtros y revisé su gráfica. Después respondí con mis palabras 5 preguntas sobre la forma de la curva de 2025. Estas fueron mis respuestas:
+
+**1. Semanas 1 a 13: crece parejo.**
+
+La naranja se mueve entre unos 155 y 250, sin una tendencia fuerte. Sube un poco al principio (de \~170 a \~245 en la semana 7) y luego se queda alrededor de 220–240. Como cada semana se suma más o menos lo mismo (\~215), C es casi una recta con pendiente de unos 200 casos por semana. Al llegar a la semana 13, C anda por unos 2.800 casos.
+
+**2. Semanas 13 a 21: se empina cada vez más.**
+
+La naranja sube sin parar, de \~210 en la semana 13 hasta \~362 en la 20–21. Cada semana se suman más casos que la anterior, entonces C se acelera (cóncava hacia arriba). En la semana 21 C está en su punto más empinado, y ahí está el punto de inflexión. Ojo: la naranja sigue alta hasta la 24 (hay otro pico de \~338 en la 23), así que C sigue muy empinada hasta más o menos la 24.
+
+**3. Después de la 21: sigue subiendo, pero más lento.**
+
+La naranja cae, primero rápido (de \~310 en la 24 a \~190 en la 26) y luego despacio hasta su mínimo de \~85 hacia la semana 42. Como nunca llega a cero, C nunca deja de subir, pero cada semana suma menos y se va aplanando (cóncava hacia abajo). Un detalle que vale la pena mencionar: después de la 42 la naranja vuelve a subir un poco (\~145 en la semana 50), así que al final del año C se empina ligeramente otra vez. Al cerrar el año, C llega a 9.992 casos (el total de 2025 que aparece en la leyenda).
+
+**4. ¿Sin límite o se estabiliza?**
+
+Si hablamos de un solo brote, C tendería a estabilizarse. Un brote se acaba porque se reduce la gente susceptible (quien ya tuvo ese serotipo queda inmune), entran las medidas de control (fumigación, eliminación de criaderos) y cambian las lluvias que afectan al mosquito. Entonces los casos nuevos se acercan a cero, la pendiente de C también, y C se acerca a un tope.
+
+Pero la gráfica muestra algo más, y es bueno decirlo: en el Meta el dengue es endémico, o sea que los casos semanales nunca llegan a cero. En 2024 el piso fue de unos 100 por semana, y la línea gris de 2026 muestra un brote todavía más grande. Por eso, en la práctica, el brote se apaga, pero el acumulado sigue creciendo de forma más o menos lineal con ese piso, y vuelve a acelerarse cuando llega el siguiente brote.
+
+**5. Forma en el año completo: más o menos una S.**
+
+* Semanas 1–13: casi recta (parejo).
+* Semanas 13–21/24: se acelera (la parte de abajo de la S).
+* Semana 24 en adelante: se frena y se aplana (la parte de arriba de la S).
+
+**Qué le pregunté:**
+
+* Qué teníamos que corregir cada uno por el cambio de año a 2025.
+* Que revisara mis respuestas y me ayudara a redactar el argumento del fenómeno para P3.
+
+**Qué acepté:**
+
+* No repetir la predicción a mano, porque ya habíamos visto los datos de 2025 y una nueva predicción no sería honesta.
+* La redacción del texto de P3 hecha a partir de mis respuestas, y la verificación de mis números contra los datos.
+
+**Qué corregí o rechacé:**
+
+* Claude corrigió mi estimación de C en la semana 13: con los datos exactos son 2.716 casos (209 por semana en promedio), no unos 2.800.
+* Quité de mi argumento la comparación con la línea de 2026, porque son datos crudos y no se deben comparar con los de 2025, que están depurados.
+* Revisé el texto de P3 y no le cambié nada, porque refleja lo que yo respondí.
+
+**Qué aprendí:**
+
+* Que en el Meta el dengue es endémico: los casos semanales nunca llegan a cero, y eso limita un modelo en S, que supone que el brote se apaga del todo.
+* Que un dato nacional (la baja de 60 % en Colombia) no aplica necesariamente a un departamento: en el Meta los casos subieron de 2024 a 2025.
+* Que el máximo de los casos semanales (C′) corresponde al punto de inflexión de los casos acumulados (C).
+
+## Entrada 3 — 26 de noviembre de 2026
+
+**Herramienta:** Claude
+
+**Para qué la usé:**
+
+Construir en Google Colab los casos acumulados C(t) de 2025, revisar los valores ilegales y hacer la gráfica de C(t), para que Sofía y Thomas pudieran ajustar los modelos.
+
+**Qué hice yo antes de preguntar:**
+
+Subí a Colab el archivo semanal de 2025 de Nicol. Ya sabía qué resultados esperar porque los habíamos revisado antes: 53 semanas, un total de 9.992 casos y 2.716 casos acumulados en la semana 13.
+
+**Qué le pregunté:**
+
+* Qué hacer cuando me salió el error FileNotFoundError.
+
+**Qué acepté:**
+
+* El código para cargar los datos con pandas, calcular los acumulados con cumsum, revisar los valores ilegales y graficar con matplotlib, con la explicación de cada línea.
+* Compartir mi cuaderno de Colab por enlace en vez de mandar el código por WhatsApp.
+
+**Qué corregí o rechacé:**
+
+* El primer intento falló con FileNotFoundError porque no había subido el archivo a Colab; además estaba dentro del zip de Nicol. Lo subí y funcionó.
+* Comprobé que los resultados de Colab coincidieran con los valores esperados: (53, 2), total 9.992 y semana 13 = 2.716.
+
+**Qué aprendí:**
+
+* Que cumsum construye los acumulados sumando semana a semana, y que así se pasa de C′ (casos por semana) a C (casos acumulados).
+* Que en 2025 no hay valores ilegales: están las 53 semanas sin huecos ni repetidas, no hay registros negativos y C(t) nunca baja.
+* Que la curva de C(t) tiene forma de S, pero después de la semana 26 no se aplana: sigue subiendo casi en línea recta (unos 130 a 140 casos por semana) por el dengue endémico. Esto puede hacer que la logística y la Gompertz ajusten peor al final.
+

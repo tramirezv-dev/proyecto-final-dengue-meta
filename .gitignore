@@ -1,0 +1,4 @@
+_local_no_subir/
+.ipynb_checkpoints/
+__pycache__/
+*.zip
