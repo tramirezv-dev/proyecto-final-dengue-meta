@@ -167,3 +167,23 @@
   residencia. Por eso el término correcto sigue siendo "registros notificados".
 - **Estado:** corrige la razón usada en P1 de la versión de 2026. La propuso Nicol;
   falta la aprobación del equipo.
+
+## Decisión 14: Modelo elegido (logística)
+- **Fecha:** 3 de diciembre de 2026
+- **Alternativas consideradas:** logística / Gompertz.
+- **Elegimos:** el modelo logístico, C(t) = K / (1 + e^(−r(t − t₀))), con
+  K = 9.461 casos, r = 0,129 1/semana y t₀ = 20,2 semanas.
+- **Razón:** la Gompertz tiene menor error (RMSE 145,9 casos frente a 253,7 y
+  R² 0,9978 frente a 0,9932), y también ajusta mejor dentro del brote. Pero
+  nuestra pregunta es la semana de máximo crecimiento de los casos acumulados,
+  que en el modelo es el punto de inflexión. La logística lo ubica en la semana
+  20,2, de acuerdo con el pico observado de casos semanales (semanas 20 y 21).
+  La Gompertz lo ubica en la semana 16,2, cuatro semanas antes, lo que
+  contradiría nuestros propios datos. Preferimos el modelo que responde bien la
+  pregunta, aunque tenga más error global.
+- **Limitaciones que aceptamos:** el tope de la logística (9.461 casos) queda
+  por debajo del total real (9.992), porque después de la semana 26 los casos
+  siguen llegando por el piso endémico. Lo discutimos en P6.
+- **Intervalo de validez:** semanas 1 a 53 de 2025 para describir el brote; el
+  modelo no sirve para predecir después de la semana 53.
+- **Aprobada por:** todo el equipo (votación en el grupo).
