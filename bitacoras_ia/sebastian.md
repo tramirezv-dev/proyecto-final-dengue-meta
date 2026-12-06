@@ -131,28 +131,38 @@ Subí a Colab el archivo semanal de 2025 de Nicol. Ya sabía qué resultados esp
 * Que en 2025 no hay valores ilegales: están las 53 semanas sin huecos ni repetidas, no hay registros negativos y C(t) nunca baja.
 * Que la curva de C(t) tiene forma de S, pero después de la semana 26 no se aplana: sigue subiendo casi en línea recta (unos 130 a 140 casos por semana) por el dengue endémico. Esto puede hacer que la logística y la Gompertz ajusten peor al final.
 
-Entrada 4 — 3 al 5 de diciembre de 2026
-Herramienta: Claude
-Para qué la usé:
+## Entrada 4 — 3 al 5 de diciembre de 2026
+
+**Herramienta:** Claude
+
+**Para qué la usé:**
+
 Revisar qué faltaba en el repositorio, decidir entre la logística y la Gompertz, hacer la derivada a mano (P4 y P5), verificarlas con SymPy y subir todo al repositorio.
-Qué hice yo antes de preguntar:
+
+**Qué hice yo antes de preguntar:**
+
 Subí las fotos de la predicción a mano, que no estaban en el repositorio. Propuse en el grupo la Gompertz porque me parecía que era la que mejor representaba el brote.
-Qué le pregunté:.
-Cuál modelo convenía más, la logística o la Gompertz.
-Que me guiara paso a paso con la primera derivada de la logística.
-Cómo abrir y guardar el cuaderno de Colab desde GitHub, porque el repositorio es privado.
-Qué acepté:
-Cambiar de opinión sobre el modelo: la Gompertz tiene menos error, pero pone el máximo crecimiento en la semana 16,2 y los datos lo tienen en la 20-21. Como nuestra pregunta es esa semana, propuse la logística en el grupo y todos votamos por ella.
-Los pasos de las derivadas (regla de la cadena, regla del producto y factor común), que copié a mano con mis palabras.
-El código de SymPy para verificar la segunda derivada. Lo corrí y dio True: la derivada de SymPy es igual a la que hice a mano.
-Qué corregí o rechacé:
-Claude me señaló errores en mis hojas y los corregí: en la primera derivada me faltaba el factor e^g(t) en la regla de la cadena; en la segunda derivada había escrito f′ − E′ en vez de f′ = E′ y me faltaba escribir la respuesta a la pregunta.
-En el mensaje de votación, Claude había escrito que el error de la logística estaba casi todo después de la semana 26. Lo revisó con los datos y no era así (también es mayor en las semanas 1 a 26), así que mandé la versión corregida.
-Cambié "casos" por "registros" en la elección del modelo y en la decisión 14, para que coincidiera con la decisión 13 y con el cuaderno.
-Qué aprendí:
-Que el modelo con menos error no siempre es el mejor: depende de la pregunta que se quiere responder.
-Que el máximo de C′ está donde C″ = 0 y C″ cambia de signo de positivo a negativo, que es el punto de inflexión de C, y que en la logística eso pasa exactamente en t = t₀.
-Que en ese punto C′(t₀) = K·r/4 ≈ 305 registros por semana, y que la respuesta a nuestra pregunta es la semana 20 de 2025.
 
+**Qué le pregunté:**
 
+- Cuál modelo convenía más, la logística o la Gompertz.
+- Que me guiara paso a paso con la primera derivada de la logística.
+- Cómo abrir y guardar el cuaderno de Colab desde GitHub, porque el repositorio es privado.
 
+**Qué acepté:**
+
+- Cambiar de opinión sobre el modelo: la Gompertz tiene menos error, pero pone el máximo crecimiento en la semana 16,2 y los datos lo tienen en la 20-21. Como nuestra pregunta es esa semana, propuse la logística en el grupo y todos votamos por ella.
+- Los pasos de las derivadas (regla de la cadena, regla del producto y factor común), que copié a mano con mis palabras.
+- El código de SymPy para verificar la segunda derivada. Lo corrí y dio True: la derivada de SymPy es igual a la que hice a mano.
+
+**Qué corregí o rechacé:**
+
+- Claude me señaló errores en mis hojas y los corregí: en la primera derivada me faltaba el factor e^g(t) en la regla de la cadena; en la segunda derivada había escrito f′ − E′ en vez de f′ = E′ y me faltaba escribir la respuesta a la pregunta.
+- En el mensaje de votación, Claude había escrito que el error de la logística estaba casi todo después de la semana 26. Lo revisó con los datos y no era así (también es mayor en las semanas 1 a 26), así que mandé la versión corregida.
+- Cambié "casos" por "registros" en la elección del modelo y en la decisión 14, para que coincidiera con la decisión 13 y con el cuaderno.
+
+**Qué aprendí:**
+
+- Que el modelo con menos error no siempre es el mejor: depende de la pregunta que se quiere responder.
+- Que el máximo de C′ está donde C″ = 0 y C″ cambia de signo de positivo a negativo, que es el punto de inflexión de C, y que en la logística eso pasa exactamente en t = t₀.
+- Que en ese punto C′(t₀) = K·r/4 ≈ 305 registros por semana, y que la respuesta a nuestra pregunta es la semana 20 de 2025.
