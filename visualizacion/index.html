@@ -74,6 +74,10 @@ button,select,input{font:inherit}
 .rows li.is-meta .b i{background:var(--meta)}
 .rows .x{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
+#peSvg{width:100%;height:auto;display:block}
+#peG use{fill:light-dark(#cdd4e6,#2e3a66)}
+#peG use.r{fill:#c8102e}
+#peG use.n{fill:#ff4b5f}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.mapbox{min-height:0;aspect-ratio:4/5}}
 </style>
 <main class="band" style="padding-top:20px">
@@ -106,6 +110,14 @@ button,select,input{font:inherit}
         <ol class="rows" id="rank"></ol>
         <p class="note" id="rkNote"></p>
       </div>
+      <div class="card">
+        <h2 id="peTitle">Meta: de cada 1.000 habitantes</h2>
+        <svg id="peSvg" viewBox="0 0 400 262" role="img" aria-label="Mil figuras de personas; las rojas tienen un registro de dengue">
+          <defs><symbol id="per" viewBox="0 0 10 18"><circle cx="5" cy="3.3" r="3.1"/><path d="M1 9.2a4 4 0 0 1 8 0V18H1z"/></symbol></defs>
+          <g id="peG"></g>
+        </svg>
+        <p class="note" id="peTxt"></p>
+      </div>
     </aside>
   </div>
 </main>
@@ -116,6 +128,7 @@ button,select,input{font:inherit}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
 .btn.primary{background:var(--meta);border-color:var(--meta);color:#fff;min-width:110px}
 .fld{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px}
+.fld select:disabled{opacity:.5}
 .fld select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
 .slider{display:flex;gap:10px;align-items:center}
 .slider input{flex:1;accent-color:var(--meta);height:44px}
@@ -144,7 +157,7 @@ button,select,input{font:inherit}
           <option value="N">Notificación (como el proyecto)</option>
         </select></label>
       <label class="fld" for="sFx">Efectos
-        <select id="sFx"><option value="1" selected>Ondas y puntos</option><option value="0">Solo colores</option></select></label>
+        <select id="sFx"><option value="2" selected>Puntos que se acumulan</option><option value="1">Ondas y puntos</option><option value="0">Solo colores</option></select></label>
     </div>
     <div class="slider">
       <label for="sWeek" style="font-weight:700">Semana</label>
@@ -172,8 +185,10 @@ footer{font-size:13px;color:var(--mute)}
     <div>
       <h3>Qué es cada cosa en el mapa</h3>
       <ul>
-        <li>El color de cada departamento es la medida que escoja en "Color del mapa". La incidencia usa la población de 2025 de las proyecciones del DANE (población total, no solo la población en riesgo que usa el INS), así que no es igual a la incidencia oficial.</li>
-        <li>Cada punto equivale a 5 registros de esa semana, ubicado al azar dentro del departamento. Los puntos no son mosquitos ni personas que se mueven.</li>
+        <li>Las mil figuras muestran cuántas personas de cada 1.000 habitantes del departamento escogido tenían un registro de dengue hasta esa semana. Las rojas claras son las que se sumaron esa semana.</li>
+        <li>Con "Ondas y puntos" o "Solo colores", el color de cada departamento es la medida que escoja en "Color del mapa". La incidencia usa la población de 2025 de las proyecciones del DANE (población total, no solo la población en riesgo que usa el INS), así que no es igual a la incidencia oficial.</li>
+        <li>Con "Puntos que se acumulan", cada punto rojo equivale a 10 registros y se queda en el mapa: brilla la semana en que llega y luego se oscurece. Se ve dónde se fueron sumando los registros. Cada punto está ubicado al azar dentro de su departamento.</li>
+        <li>Con "Ondas y puntos", cada punto equivale a 5 registros de esa semana y se apaga. Los puntos no son mosquitos ni personas que se mueven.</li>
         <li>Cada onda sale del centro de un departamento cuando tiene registros esa semana. Su tamaño crece con la raíz del número de registros.</li>
         <li>Un departamento que se enciende después de otro no prueba que el dengue haya viajado entre ellos. Con estos datos no se puede reconstruir una cadena de contagio.</li>
       </ul>
@@ -230,7 +245,7 @@ const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','di
 function fechas(w){const a=new Date(2024,11,29+(w-1)*7),b=new Date(2024,11,29+(w-1)*7+6);return `${a.getDate()} ${MES[a.getMonth()]} al ${b.getDate()} ${MES[b.getMonth()]} de ${b.getFullYear()}`}
 
 // Estado
-const st={g:'O',m:'ia',cur:0,play:false,speed:1,fx:!reduce,last:-1};
+const st={g:'O',m:'ia',cur:0,play:false,speed:1,fx:2,last:-1,tNueva:0};
 const msWeek=750;
 
 // Acumulados por geografía
@@ -264,18 +279,36 @@ function layout(){
   const s=Math.max(46,Math.min(80,Wd*.1));
   projSA.fitExtent([[28,30],[28+s*.6,30+s]],sanA);
   cent=feats.map(f=>(f.properties.id==='88'?projSA:proj)(f.properties.c));
-  pools=feats.map((f,k)=>pools[k]&&pools[k].geo?pools[k]:{geo:muestra(f)});
+  pools=feats.map((f,k)=>pools[k]&&pools[k].geo?pools[k]:{geo:muestra(f,necesita[k])});
   for(const [k,f] of feats.entries())pools[k].xy=pools[k].geo.map(p=>(f.properties.id==='88'?projSA:proj)(p));
 }
 // Puntos al azar dentro de cada departamento (semilla fija para que el mapa sea igual cada vez)
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-function muestra(f){const [[x0,y0],[x1,y1]]=d3.geoBounds(f),pts=[];let n=0;while(pts.length<240&&n<20000){n++;const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(d3.geoContains(f,p))pts.push(p)}return pts}
+function muestra(f,cuantos){const [[x0,y0],[x1,y1]]=d3.geoBounds(f),pts=[];let n=0;while(pts.length<cuantos&&n<cuantos*400){n++;const p=[x0+rnd()*(x1-x0),y0+rnd()*(y1-y0)];if(d3.geoContains(f,p))pts.push(p)}return pts}
 const idxF=feats.map(f=>ids.indexOf(f.properties.id));
+let selK=feats.findIndex(f=>f.properties.id==='50');
+// Puntos que se acumulan: 1 punto = 10 registros. El redondeo se hace sobre el acumulado para no perder registros.
+const PXP=10;
+const necesita=idxF.map(i=>i<0?240:Math.max(240,...['O','R','N'].map(g=>Math.round(cum[g][i][W-1]/PXP)+2)));
+const acum={};
+function construirAcum(g){
+  if(acum[g])return acum[g];
+  const K=[],P=[],fin=[],usado=feats.map(()=>0);
+  for(let w=0;w<W;w++){
+    for(let k=0;k<feats.length;k++){const i=idxF[k];if(i<0)continue;
+      const n=Math.round(cum[g][i][w]/PXP)-(w?Math.round(cum[g][i][w-1]/PXP):0);
+      for(let j=0;j<n;j++){K.push(k);P.push(usado[k]++%pools[k].geo.length)}}
+    fin.push(K.length)}
+  return acum[g]={K,P,fin};
+}
+// Puntos con brillo, dibujados una vez y copiados: semana actual, semanas recientes y semanas anteriores
+function sprite(centro,borde){const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,centro);g.addColorStop(.35,borde);g.addColorStop(1,'rgba(255,0,40,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return c}
+const SPR=[sprite('#fff4ec','rgba(255,60,50,.9)'),sprite('#ff4a3d','rgba(220,20,30,.7)'),sprite('#b3121f','rgba(120,5,15,.55)')];
 
 // Ondas y puntos
 let waves=[],dots=[];
 function lanzar(w){
-  if(!st.fx)return;
+  if(st.fx!==1)return;
   const T=D.geo[st.g].t;
   for(let k=0;k<feats.length;k++){
     const i=idxF[k],n=T[i][w];if(n<=0)continue;
@@ -287,14 +320,17 @@ function lanzar(w){
 
 // Dibujo
 const inkSea='#0b1f4b';
+const RET=d3.geoGraticule().extent([[-92,-12],[-56,22]]).step([1,1])();
 function dibujar(now){
   const w0=Math.floor(st.cur),w1=Math.min(W-1,w0+1),f=st.cur-w0;
   const col=colorDe(st.m,st.g);
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=inkSea;ctx.fillRect(0,0,Wd,Ht);
   ctx.setTransform(dpr*tr.k,0,0,dpr*tr.k,dpr*tr.x,dpr*tr.y);
+  ctx.beginPath();path(RET);ctx.lineWidth=.6/tr.k;ctx.strokeStyle='rgba(120,150,220,.12)';ctx.stroke();
   for(let k=0;k<feats.length;k++){
     const i=idxF[k],v=lerp(valor(st.m,st.g,i,w0),valor(st.m,st.g,i,w1),f);
     ctx.beginPath();(feats[k].properties.id==='88'?pathSA:path)(feats[k]);
+    if(st.fx===2){ctx.fillStyle=k===selK?'#2a1f4f':'#151d45';ctx.fill();ctx.lineWidth=.8/tr.k;ctx.strokeStyle='rgba(255,110,130,.28)';ctx.stroke();continue}
     ctx.fillStyle=v>0?col(v):'#1c2c5c';ctx.fill();
     ctx.lineWidth=.8/tr.k;ctx.strokeStyle='rgba(11,31,75,.9)';ctx.stroke();
   }
@@ -303,6 +339,21 @@ function dibujar(now){
   ctx.beginPath();path(feats[km]);ctx.lineWidth=2.6/tr.k;ctx.strokeStyle='#e0115f';ctx.stroke();
   const b=pathSA.bounds(sanA);ctx.lineWidth=1/tr.k;ctx.strokeStyle='rgba(184,195,227,.6)';ctx.strokeRect(b[0][0]-14,b[0][1]-10,b[1][0]-b[0][0]+28,b[1][1]-b[0][1]+20);
   ctx.font=`${11/tr.k}px "Red Hat Text"`;ctx.fillStyle='#b8c3e3';ctx.fillText('San Andrés',b[0][0]-14,b[1][1]+24/Math.max(1,tr.k));
+  // puntos rojos que se acumulan: brillan la semana en que llegan y luego se oscurecen
+  if(st.fx===2){
+    const A=construirAcum(st.g),s=2.6/Math.sqrt(tr.k);
+    ctx.globalCompositeOperation='lighter';
+    for(let w=0;w<=w0;w++){
+      const a=w?A.fin[w-1]:0,z=A.fin[w];if(a===z)continue;
+      const edad=w0-w,nueva=edad===0,pulso=nueva?Math.max(0,1-(now-st.tNueva)/(900/st.speed)):0;
+      const spr=edad<=0?SPR[0]:edad<=3?SPR[1]:SPR[2];
+      ctx.globalAlpha=edad===0?1:edad<=3?.85:.55;
+      const sz=s*(edad===0?1.6+2.2*pulso:edad<=3?1.25:1);
+      for(let j=a;j<z;j++){const q=pools[A.K[j]].xy[A.P[j]];ctx.drawImage(spr,q[0]-sz,q[1]-sz,sz*2,sz*2)}
+    }
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    if(now-st.tNueva<900/st.speed)pedir();
+  }
   // puntos
   const vida=1.6*msWeek/st.speed;
   dots=dots.filter(d=>now-d.t0<vida);
@@ -316,8 +367,21 @@ function dibujar(now){
   const cm=cent[km];ctx.font=`700 ${13/tr.k}px "Red Hat Text"`;ctx.lineWidth=3/tr.k;ctx.strokeStyle=inkSea;ctx.strokeText('Meta',cm[0]+8/tr.k,cm[1]);ctx.fillStyle='#ff5c98';ctx.fillText('Meta',cm[0]+8/tr.k,cm[1]);
 }
 
+// Mil personas: cuántas de cada 1.000 tenían un registro de dengue hasta esta semana
+const peG=document.getElementById('peG'),orden=d3.shuffler(()=>(seed=seed*16807%2147483647)/2147483647)(d3.range(1000));
+const figs=d3.range(1000).map(j=>{const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#per');u.setAttribute('x',(j%40)*10+2);u.setAttribute('y',Math.floor(j/40)*10.5);u.setAttribute('width',6);u.setAttribute('height',10);peG.appendChild(u);return u});
+function personas(w){
+  const i=idxF[selK],g=st.g,c=cum[g][i][w],n=Math.round(c/POB[i]*1000),antes=w?Math.round(cum[g][i][w-1]/POB[i]*1000):0;
+  figs.forEach(u=>u.removeAttribute('class'));
+  for(let j=0;j<n;j++)figs[orden[j]].setAttribute('class',j>=antes?'n':'r');
+  $('peTitle').textContent=`${nom(i)}: de cada 1.000 habitantes`;
+  const cuantos=n===0&&c>0?'menos de 1':String(n);
+  $('peTxt').textContent=`Hasta la semana ${w+1}, ${cuantos} de cada 1.000 habitantes de ${nom(i)} tenían un registro de dengue (${fmt(c)} registros, ${fmt1(c/POB[i]*1e5)} por 100.000). Toque un departamento en el mapa para cambiarlo.`;
+}
+
 // Panel y textos
 function panel(w){
+  personas(w);
   const g=st.g,T=D.geo[g].t;
   $('weekbig').firstChild.nodeValue=`Semana ${w+1}`;$('weekbig').lastChild.textContent=fechas(w+1);
   $('pTitle').textContent=`Semana ${w+1}: ${fechas(w+1)}`;
@@ -346,7 +410,12 @@ function leyenda(){
   const bar=document.createElement('div');bar.className='bar';bar.style.background=`linear-gradient(90deg,${stops})`;
   const e=document.createElement('div');e.className='ends';const a=document.createElement('span');a.textContent='0';const z=document.createElement('span');z.textContent=st.m==='rs'?fmt(mx):fmt1(mx);e.append(a,z);
   const sc=document.createElement('div');sc.className='sc';sc.append(t,bar,e);L.append(sc);
-  if(st.fx){const p=document.createElement('div');const d=document.createElement('span');d.className='dot';p.append(d,document.createTextNode('1 punto = 5 registros'));L.append(p)}
+  if(st.fx===2){L.textContent='';const sc=document.createElement('div');sc.className='sc';
+    const t2=document.createElement('div');t2.textContent='Cuándo llegó cada punto';
+    const b2=document.createElement('div');b2.className='bar';b2.style.background='linear-gradient(90deg,#fff4ec,#ff4a3d 35%,#b3121f 70%,#4a0610)';
+    const e2=document.createElement('div');e2.className='ends';const s1=document.createElement('span');s1.textContent='esta semana';const s2=document.createElement('span');s2.textContent='semanas anteriores';e2.append(s1,s2);sc.append(t2,b2,e2);L.append(sc);
+    const p=document.createElement('div');p.textContent='1 punto = 10 registros, al azar dentro de su departamento. Los puntos se quedan para ver dónde se fueron sumando. No muestran viajes del virus.';L.append(p)}
+  else if(st.fx===1){const p=document.createElement('div');const d=document.createElement('span');d.className='dot';p.append(d,document.createTextNode('1 punto = 5 registros'));L.append(p)}
   const nf=D.geo[st.g].fuera;if(nf){const p=document.createElement('div');p.textContent=`${fmt(nf)} registros con origen fuera del país no se dibujan.`;L.append(p)}
 }
 
@@ -392,6 +461,11 @@ cv.addEventListener('pointermove',ev=>{
   tip.style.display='block';const x=ev.clientX-r.left+14,y=ev.clientY-r.top+14;tip.style.left=Math.min(x,Wd-240)+'px';tip.style.top=Math.min(y,Ht-100)+'px';
 });
 cv.addEventListener('pointerleave',()=>tip.style.display='none');
+let pd=null;cv.addEventListener('pointerdown',ev=>pd=[ev.clientX,ev.clientY]);
+cv.addEventListener('pointerup',ev=>{if(!pd||Math.hypot(ev.clientX-pd[0],ev.clientY-pd[1])>6)return;
+  const r=cv.getBoundingClientRect(),px=(ev.clientX-r.left-tr.x)/tr.k,py=(ev.clientY-r.top-tr.y)/tr.k;
+  const k=feats.findIndex(f=>d3.geoContains(f,(f.properties.id==='88'?projSA:proj).invert([px,py])));
+  if(k>=0&&idxF[k]>=0){selK=k;personas(Math.floor(st.cur));pedir()}});
 
 // Bucle
 let raf=0,prev=0;
@@ -399,7 +473,7 @@ function pedir(){if(!raf)raf=requestAnimationFrame(cuadro)}
 function cuadro(now){
   raf=0;const dt=prev?now-prev:0;prev=now;
   if(st.play){st.cur+=dt/msWeek*st.speed;if(st.cur>=W-1){st.cur=W-1;pausar()}}
-  const w=Math.floor(st.cur);if(w!==st.last){st.last=w;lanzar(w);panel(w)}
+  const w=Math.floor(st.cur);if(w!==st.last){st.last=w;st.tNueva=now;lanzar(w);panel(w)}
   dibujar(now);
   if(st.play||waves.length||dots.length)pedir();else prev=0;
 }
@@ -411,12 +485,12 @@ $('bReset').onclick=()=>{pausar();waves=[];dots=[];st.cur=0;st.last=-1;verMeta(r
 $('sSpeed').onchange=e=>st.speed=+e.target.value;
 $('sMetric').onchange=e=>{st.m=e.target.value;leyenda();st.last=-1;pedir()};
 $('sGeo').onchange=e=>{st.g=e.target.value;leyenda();tl();st.last=-1;pedir()};
-$('sFx').onchange=e=>{st.fx=e.target.value==='1';waves=[];dots=[];leyenda();pedir()};
+$('sFx').onchange=e=>{st.fx=+e.target.value;$('sMetric').disabled=st.fx===2;waves=[];dots=[];leyenda();pedir()};
 $('sWeek').oninput=e=>{pausar();ir(+e.target.value-1)};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();st.play?pausar():reproducir()}});
 
 $('srcTxt').textContent=`Microdatos de dengue (evento 210) de 2025 del Portal Sivigila del INS: ${fmt(D.total)} registros de todo el país, descargados el 5 de diciembre de 2026. Clasificación final: ${Object.entries(D.clasif).map(([k,v])=>`${k.toLowerCase()} ${fmt(v)}`).join('; ')}.`;
-if(reduce){$('sFx').value='0';st.fx=false}
+$('sMetric').disabled=st.fx===2;
 
 const ro=new ResizeObserver(()=>{layout();tl();pedir()});ro.observe(box);ro.observe($('tl'));
 layout();leyenda();tl();
