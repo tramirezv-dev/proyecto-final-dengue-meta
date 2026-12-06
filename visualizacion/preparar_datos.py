@@ -9,6 +9,8 @@ Salidas:
   - deptos.json: límites simplificados para el navegador.
   - datos_mapa.json: registros por departamento y semana (ocurrencia, residencia y notificación).
   - registros_por_departamento_semana.csv: la misma tabla en formato largo, para revisarla.
+  - bio.json: por departamento, registros según días entre inicio de síntomas y consulta (0 a 15+),
+    confirmados por laboratorio y hospitalizados (sección de biomarcadores).
 
 Uso: python preparar_datos.py Datos_2025_210.xlsx PPED-AreaDep-2018-2050_VP.xlsx co_2018_MGN_DPTO_POLITICO.geojson
 Requiere pandas, python-calamine y shapely.
@@ -90,4 +92,20 @@ assert meta_n == 9_992, meta_n
 
 json.dump(out, open("datos_mapa.json", "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
 pd.DataFrame(largo).to_csv("registros_por_departamento_semana.csv", index=False)
+# 4. Biomarcadores: días entre inicio de síntomas (INI_SIN) y consulta (FEC_CON)
+fi = pd.to_datetime(d["INI_SIN"].str.split(" ").str[0], format="%d/%m/%Y")
+fc = pd.to_datetime(d["FEC_CON"].str.split(" ").str[0], format="%d/%m/%Y")
+d["dd"] = (fc - fi).dt.days.clip(0, 15)  # 15 = 15 días o más
+d["lab"] = d["nom_est_f_caso"] == "Confirmado por laboratorio"
+d["hos"] = d["PAC_HOS"] == "1"  # 1 = hospitalizado
+bio = {}
+for k, col in [("O", "COD_DPTO_O"), ("R", "COD_DPTO_R"), ("N", "COD_DPTO_N")]:
+    c = d[col].str.zfill(2)
+    bio[k] = {"dias": pd.crosstab(c, d["dd"]).reindex(index=ids, columns=range(16), fill_value=0).values.tolist(),
+              "lab": d[d.lab].groupby(c[d.lab]).size().reindex(ids, fill_value=0).tolist(),
+              "hos": d[d.hos].groupby(c[d.hos]).size().reindex(ids, fill_value=0).tolist()}
+bio["nac"] = {"dias": d["dd"].value_counts().reindex(range(16), fill_value=0).tolist(),
+              "lab": int(d.lab.sum()), "hos": int(d.hos.sum())}
+json.dump(bio, open("bio.json", "w", encoding="utf-8"), separators=(",", ":"))
+
 print("Listo:", len(d), "registros; Meta por notificación =", meta_n)
