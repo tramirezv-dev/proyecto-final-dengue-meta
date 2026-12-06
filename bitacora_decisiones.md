@@ -211,3 +211,10 @@
   Los datos lo confirman: el máximo semanal observado fue 362 registros en la
   semana 21.
 - **Respuesta:** semana epidemiológica 20 de 2025.
+
+## Decisión 17: Valores de h para la tabla del cociente incremental (P4 iii)
+- **Fecha:** 5 de diciembre de 2026
+- **Alternativas consideradas:** h = 1; 0,5; 0,25 (mitades) / h = 1; 0,1; 0,01; 0,001; 0,0001 (dividir entre 10) / bajar hasta h = 10⁻¹² / usar también h negativos.
+- **Elegimos:** h = 1; 0,1; 0,01; 0,001; 0,0001 semanas, con el cociente hacia adelante [C(a + h) − C(a)] / h en a = 20.
+- **Razón:** h = 1 es el paso natural de los datos (una semana), así que la primera fila se puede comparar con las diferencias de la parte (i). Dividir entre 10 deja ver en pocas filas cómo el cociente se acerca a C′(20) ≈ 304,74 registros/semana: la diferencia también se divide más o menos entre 10 en cada fila. No bajamos de 0,0001 porque con h muy pequeño el computador resta dos números casi iguales y aparece error de redondeo (con h = 10⁻¹² el cociente da 303,77, peor que con h = 1). Los h negativos no cambian la conclusión y alargan la tabla.
+- **Propuesta por:** Thomas.
