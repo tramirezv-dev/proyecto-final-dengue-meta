@@ -137,7 +137,6 @@ Leí la propuesta de Sebas de escoger la logística y los parámetros del modelo
 **Qué corregí o rechacé:**
 
 * La elección del modelo y de a = 20 no la tomó la IA. La IA solo me mostró qué tenía de bueno el argumento de Sebas y qué había que revisar, y yo voté.
-* [Escribe aquí si cambiaste algo del texto de las celdas antes de pegarlo.]
 
 **Qué aprendí:**
 
