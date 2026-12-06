@@ -58,3 +58,55 @@ Cómo se verificó:
 - Falta que yo lo corra en Colab y revise a mano la derivada de la logística.
 
 Parte del proyecto que se benefició: P1, P2 y P3 del cuaderno, organización del repositorio.
+
+## Entrada 3. Sábado 5 de diciembre de 2026 (H3, mi parte de P4)
+
+Herramienta: Claude (modelo Claude Opus 5.5) en la aplicación de Claude, con acceso a la carpeta del proyecto en mi computador y a mi Chrome con mi cuenta de GitHub.
+
+Qué le pedí: que leyera los mensajes del grupo con el reparto de P4 y que hiciera mis dos partes: (ii) verificar con SymPy la derivada a mano de Sebastián y (iii) la tabla del cociente incremental en a = 20 comparada con C′(20).
+
+Resumen de la respuesta:
+- Bajó la versión más reciente del repositorio (con P3, la derivada a mano de Sebastián y P5) para no trabajar sobre una copia vieja.
+- En (ii) escribió una celda que deriva el modelo con SymPy y resta ese resultado menos la fórmula a mano. La resta da 0, y también da 0 contra la forma C′ = r C (1 − C/K) de P3. Evaluó en a = 20 con los parámetros del ajuste: C′(20) ≈ 304,74 registros/semana, contra unos 305 de la cuenta a mano, que usó valores redondeados.
+- En (iii) escribió la tabla del cociente incremental para h = 1; 0,1; 0,01; 0,001; 0,0001 con la diferencia y el error relativo frente a C′(20), y una gráfica.
+- Explicó por qué con h = 1 el cociente ya es muy bueno: a = 20 está casi en el punto de inflexión, donde la curva se parece a una recta.
+- Propuso la decisión 17 (valores de h) con sus alternativas.
+- Puso mis celdas entre la derivada a mano de Sebastián y P5, sin tocar las celdas de los demás.
+
+Qué acepté: pendiente, lo escribo yo después de revisar las celdas.
+
+Qué corregí o rechacé: pendiente, lo escribo yo después de revisar las celdas.
+
+Cómo se verificó:
+- El cuaderno completo se ejecutó de arriba a abajo sin errores.
+- La IA comparó el valor de SymPy con la función d_logistica de P3: dan lo mismo (304,7427).
+- Falta que yo compruebe con calculadora el primer renglón de la tabla (C(21) − C(20) con el modelo, unos 304,6 registros) y que lo corra en Colab después de subirlo.
+
+Parte del proyecto que se benefició: P4 (ii) y (iii).
+
+Para la sustentación tengo que poder explicar: por qué la resta da 0, qué significa cada fila de la tabla y por qué no bajamos de h = 0,0001.
+
+## Entrada 4. Sábado 5 de diciembre de 2026 (animación para la socialización)
+
+Herramienta: Claude (modelo Claude Opus 5.5) en la aplicación de Claude, con acceso a mi carpeta y a mi Chrome.
+
+Qué le pedí: le pasé un prompt largo para una animación interactiva de cómo se distribuye el dengue en Colombia, con el Meta como centro, usando solo datos oficiales y sin inventar rutas de contagio.
+
+Resumen de la respuesta:
+- Descargó con mi Chrome los microdatos nacionales de dengue 2025 del Portal Sivigila (llené el formulario del INS con mis datos de la UNAL), las proyecciones de población 2025 del DANE y los límites departamentales del DANE.
+- Contó los registros por departamento y semana según ocurrencia, residencia y notificación. Comprobó que el Meta por notificación da 9.992, igual que en el proyecto.
+- Comparó herramientas (Mapbox, deck.gl, Three.js, D3, Leaflet, Kepler.gl, Folium) y usó D3 con canvas.
+- Hizo la página `visualizacion/index.html`: mapa animado, línea de tiempo, controles de reproducción, velocidad y semana, y panel con cifras.
+- Encontró algo que no sabíamos: el pico nacional fue en la semana 5 y el del Meta en la 21. El Meta no fue el origen del brote del país, así que la animación no muestra el dengue "saliendo" del Meta.
+
+Qué acepté: pendiente, lo escribo yo después de revisar la página.
+
+Qué corregí o rechacé: el prompt pedía mostrar cómo el dengue se extiende desde el Meta hacia otros departamentos. Con estos datos eso no se puede demostrar, así que la animación muestra la distribución por semana y avisa que no son rutas de contagio.
+
+Cómo se verificó:
+- El total nacional (120.564 registros) y el tamaño del archivo (78.631.203 bytes) coinciden con lo que anotó Nicol en `datos/FUENTES.md`.
+- `preparar_datos.py` vuelve a generar exactamente los mismos datos de la página.
+- La IA revisó la página en pantalla de computador y de celular.
+- Falta que yo revise tres o cuatro departamentos contra el boletín del INS.
+
+Parte del proyecto que se benefició: socialización del 10 de diciembre (no es una pieza del enunciado).
