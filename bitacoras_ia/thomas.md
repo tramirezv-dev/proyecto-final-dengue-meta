@@ -110,3 +110,27 @@ Cómo se verificó:
 - Falta que yo revise tres o cuatro departamentos contra el boletín del INS.
 
 Parte del proyecto que se benefició: socialización del 10 de diciembre (no es una pieza del enunciado).
+
+## Entrada 5. Domingo 6 de diciembre de 2026 (biomarcadores)
+
+Herramienta: Claude (modelo Claude Opus 5.5) en la aplicación de Claude.
+
+Qué le pedí: agregar al proyecto una parte sobre biomarcadores del dengue que explico solo yo: diagnóstico, gravedad y relación con cálculo.
+
+Resumen de la respuesta:
+- Buscó fuentes oficiales: el protocolo de vigilancia de dengue del INS (versión 4, 2022) y las guías del CDC sobre pruebas y atención clínica.
+- Explicó NS1, RT-PCR e IgM y el corte del INS (5 días o menos, 6 días o más) como una función a trozos.
+- Explicó plaquetas y hematocrito como signos de alarma, y la regla del CDC de dos mediciones con 6 horas de diferencia como un cociente incremental con h = 6 horas.
+- Con los microdatos del Meta calculó los días entre inicio de síntomas y consulta: 8.872 de 9.992 registros (88,8 %) consultaron en 5 días o menos.
+- Lo puso en tres lugares: un anexo al final del cuaderno, una sección en la animación y un guion para mi exposición.
+
+Qué acepté: pendiente, lo escribo yo después de revisar.
+
+Qué corregí o rechacé: pendiente, lo escribo yo después de revisar.
+
+Cómo se verificó:
+- El conteo del cuaderno y el de la animación dan lo mismo para el Meta (8.872 registros en 5 días o menos).
+- Las reglas médicas vienen de las fuentes citadas; los números de los ejercicios son de práctica.
+- Falta que yo lea el protocolo del INS, página 10.
+
+Parte del proyecto que se benefició: anexo del cuaderno y socialización.
