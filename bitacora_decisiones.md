@@ -189,3 +189,25 @@
 - **Intervalo de validez:** semanas 1 a 53 de 2025 para describir el brote; el
   modelo no sirve para predecir después de la semana 53.
 - **Aprobada por:** todo el equipo (votación en el grupo).
+
+## Decisión 15: Punto de interés para P4
+- **Fecha:** 3 de diciembre de 2026
+- **Alternativas consideradas:** a = 13 (fin del tramo casi lineal) / a = 20 / a = 21 (pico de los datos).
+- **Elegimos:** a = 20 (semana 20).
+- **Razón:** es la semana entera más cercana al punto de inflexión del modelo
+  (t₀ ≈ 20,2), donde C′ es máxima, así que es la semana que responde nuestra
+  pregunta. En a = 20, C′(20) ≈ 305 registros/semana.
+- **Aprobada por:** todo el equipo (reparto de P4 en el grupo).
+
+## Decisión 16: Cómo responder la pregunta en P5
+- **Fecha:** 5 de diciembre de 2026
+- **Alternativas consideradas:** leer el pico en la gráfica de los datos / buscar
+  el máximo de C′ con la segunda derivada del modelo.
+- **Elegimos:** resolver C″(t) = 0 y estudiar el cambio de signo de C″.
+- **Razón:** la rúbrica pide responder con un argumento de cálculo y no leyendo la
+  gráfica. C″(t) = K r² E (E − 1) / (1 + E)³ solo se anula en t = t₀ ≈ 20,2;
+  antes es positiva (C′ crece) y después negativa (C′ decrece), así que ahí C′
+  es máxima: C′(t₀) = K r / 4 ≈ 305 registros/semana. Lo verificamos con SymPy.
+  Los datos lo confirman: el máximo semanal observado fue 362 registros en la
+  semana 21.
+- **Respuesta:** semana epidemiológica 20 de 2025.
