@@ -1,4 +1,4 @@
-# Bitácora de IA de Sofía Hoyos Tabraes
+# Bitácora de IA de Sofía Hoyos Tabares
 
 Proyecto final de Cálculo Diferencial 2026-II: un brote de dengue en el Meta.
 Responsabilidad en el equipo: hice mi parte, comprendí lo que hacía el resto del equipo y seguí las indicaciones de mis compañeros.
