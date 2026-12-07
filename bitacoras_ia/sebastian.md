@@ -192,9 +192,11 @@ Le pedí que revisara el repositorio para saber qué faltaba. Thomas me avisó q
 
 - En el PDF, la confrontación de las predicciones estaba asignada a Thomas. Como yo ya había terminado mi parte y fui quien subió las fotos, decidí hacerla yo.
 - Al principio no tenía claro si había que dibujar una predicción nueva. Aclaramos que no: la predicción vale porque se hizo antes de ver los datos, y lo que faltaba era compararla con los resultados.
+- La corrección de la celda de Sofía «Qué pasa cuando t → ∞» (P6): a partir de lo que ella había escrito, Claude me propuso el texto con los dos límites escritos con fórmula, la ortografía corregida y «registros» en vez de «casos». Lo revisé, lo subí y le avisé a Sofía. También acepté las correcciones que Claude encontró al revisar el repositorio completo: aclarar en P5 que $t_0 \approx 20{,}2$ queda entre las semanas 20 y 21, corregir dos filas de la tabla de predicciones que no coincidían con los datos, agregar la incoherencia de nuestro dibujo (decisión 2) y cambiar «casos» por «registros» en el argumento de P3.
 
 **Qué aprendí:**
 
 - Que nos equivocamos en el momento del pico (semana 48 en la predicción, semana 20 en los datos) porque supusimos que entre las lluvias y los contagios pasaban muchas semanas, y en realidad el pico llegó en plena temporada de lluvias fuertes.
 - Que acertamos en la forma: $C'(t)$ tiene un solo pico que sube y después baja.
 - Que una intuición sobre el fenómeno no basta para ubicar el máximo; hay que medirlo con los datos y la derivada.
+-  Que $t_0 \approx 20{,}2$ queda en la frontera entre las semanas 20 y 21, y que en los datos esas dos semanas están casi empatadas (361 y 362 registros). Por eso la respuesta se justifica como la semana entera más cercana a $t_0$.
