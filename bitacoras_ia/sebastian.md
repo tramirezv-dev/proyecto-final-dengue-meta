@@ -173,7 +173,7 @@ Subí las fotos de la predicción a mano, que no estaban en el repositorio. Prop
 
 **Para qué la usé:**
 
-Organizar lo que le faltaba a cada integrante para terminar el proyecto, revisar el repositorio, arreglar una foto que estaba vacía y hacer una mejor redacción de la confrontación de las predicciones a mano con los resultados (P6).
+Organizar lo que le faltaba a cada integrante para terminar el proyecto, revisar el repositorio, arreglar una foto que estaba vacía y que me ayudara a redactar la confrontación de las predicciones a mano con los resultados (P6).
 
 **Qué hice yo antes de preguntar:**
 
@@ -187,8 +187,7 @@ Le pedí que revisara el repositorio para saber qué faltaba. Thomas me avisó q
 **Qué acepté:**
 
 - El PDF de pendientes, que mandé al grupo. El reparto ya lo habíamos acordado antes; Claude lo organizó por persona.
-- La estructura de la celda de confrontación (tabla de predicción frente a resultado y los párrafos de qué acertamos, en qué nos equivocamos y qué aprendimos). Claude propuso una mejora de la redacción a partir de nuestras fotos y de los resultados del cuaderno. La predicción y su justificación (las lluvias, la semana 48) eran nuestras; yo revisé el texto, comprobé con las fotos que los datos de la predicción fueran correctos y lo subí al cuaderno.
-
+- La redacción de la celda de confrontación, que Claude me ayudó a escribir. El contenido sale de nuestra predicción a mano (la idea de las lluvias y la semana 48 eran nuestras) y de los resultados del cuaderno. Yo decidí qué comparar, verifiqué con las fotos que los datos de la predicción fueran correctos, revisé el texto y lo subí al cuaderno.
 **Qué corregí o rechacé:**
 
 - En el PDF, la confrontación de las predicciones estaba asignada a Thomas. Como yo ya había terminado mi parte y fui quien subió las fotos, decidí hacerla yo.
