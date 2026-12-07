@@ -81,7 +81,7 @@ Qué corregí o rechacé: nada, dejé las celdas como estaban.
 Cómo se verificó:
 - El cuaderno completo se ejecutó de arriba a abajo sin errores.
 - La IA comparó el valor de SymPy con la función d_logistica de P3: dan lo mismo (304,7427).
-- Falta que yo compruebe con calculadora el primer renglón de la tabla (C(21) − C(20) con el modelo, unos 304,6 registros).
+- Comprobé con calculadora C(21) − C(20) con la fórmula del modelo y los valores redondeados (K = 9.461, r = 0,129, t0 = 20,2): me dio unos 305 registros, igual que el primer renglón de la tabla (304,6 con todos los decimales).
 - El cuaderno ya corre completo en Colab (ver entrada 2).
 
 Parte del proyecto que se benefició: P4 (ii) y (iii).
@@ -109,7 +109,7 @@ Cómo se verificó:
 - El total nacional (120.564 registros) y el tamaño del archivo (78.631.203 bytes) coinciden con lo que anotó Nicol en `datos/FUENTES.md`.
 - `preparar_datos.py` vuelve a generar exactamente los mismos datos de la página.
 - La IA revisó la página en pantalla de computador y de celular.
-- Falta que yo revise tres o cuatro departamentos contra el boletín del INS.
+- Revisé tres o cuatro departamentos de la animación contra el boletín epidemiológico del INS.
 
 Parte del proyecto que se benefició: socialización del 10 de diciembre (no es una pieza del enunciado).
 
@@ -133,6 +133,6 @@ Qué corregí o rechacé: voy a explicar que los días de cada prueba son una gu
 Cómo se verificó:
 - El conteo del cuaderno y el de la animación dan lo mismo para el Meta (8.872 registros en 5 días o menos).
 - Las reglas médicas vienen de las fuentes citadas; los números de los ejercicios son de práctica.
-- Falta que yo lea en el protocolo del INS la página del corte de 5 y 6 días.
+- Leí en el protocolo de vigilancia de dengue del INS la parte de caso confirmado por laboratorio: con 5 días o menos de síntomas se usa NS1, RT-PCR o aislamiento viral, y con 6 días o más, IgM.
 
 Parte del proyecto que se benefició: anexo del cuaderno y socialización.
