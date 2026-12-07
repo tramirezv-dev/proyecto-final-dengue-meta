@@ -166,3 +166,36 @@ Subí las fotos de la predicción a mano, que no estaban en el repositorio. Prop
 - Que el modelo con menos error no siempre es el mejor: depende de la pregunta que se quiere responder.
 - Que el máximo de C′ está donde C″ = 0 y C″ cambia de signo de positivo a negativo, que es el punto de inflexión de C, y que en la logística eso pasa exactamente en t = t₀.
 - Que en ese punto C′(t₀) = K·r/4 ≈ 305 registros por semana, y que la respuesta a nuestra pregunta es la semana 20 de 2025.
+
+## Entrada 5 — 5 y 6 de diciembre de 2026
+
+**Herramienta:** Claude
+
+**Para qué la usé:**
+
+Organizar lo que le faltaba a cada integrante para terminar el proyecto, revisar el repositorio, arreglar una foto que estaba vacía y hacer una mejor redacción de la confrontación de las predicciones a mano con los resultados (P6).
+
+**Qué hice yo antes de preguntar:**
+
+Le pedí que revisara el repositorio para saber qué faltaba. Thomas me avisó que `derivada_a_mano_1.jpeg` estaba vacía y que faltaba confrontar las predicciones. Le mostré a Claude las fotos de nuestra predicción a mano y le expliqué que la habíamos hecho pensando en 2026, antes de cambiar a 2025.
+
+**Qué le pregunté:**
+
+- Que me armara un PDF con lo que le faltaba a cada uno, para mandarlo al grupo.
+- Que me ayudara a redactar la celda de la confrontación.
+
+**Qué acepté:**
+
+- El PDF de pendientes, que mandé al grupo. El reparto ya lo habíamos acordado antes; Claude lo organizó por persona.
+- La estructura de la celda de confrontación (tabla de predicción frente a resultado y los párrafos de qué acertamos, en qué nos equivocamos y qué aprendimos). Claude propuso una mejora de la redacción a partir de nuestras fotos y de los resultados del cuaderno. La predicción y su justificación (las lluvias, la semana 48) eran nuestras; yo revisé el texto, comprobé con las fotos que los datos de la predicción fueran correctos y lo subí al cuaderno.
+
+**Qué corregí o rechacé:**
+
+- En el PDF, la confrontación de las predicciones estaba asignada a Thomas. Como yo ya había terminado mi parte y fui quien subió las fotos, decidí hacerla yo.
+- Al principio no tenía claro si había que dibujar una predicción nueva. Aclaramos que no: la predicción vale porque se hizo antes de ver los datos, y lo que faltaba era compararla con los resultados.
+
+**Qué aprendí:**
+
+- Que nos equivocamos en el momento del pico (semana 48 en la predicción, semana 20 en los datos) porque supusimos que entre las lluvias y los contagios pasaban muchas semanas, y en realidad el pico llegó en plena temporada de lluvias fuertes.
+- Que acertamos en la forma: $C'(t)$ tiene un solo pico que sube y después baja.
+- Que una intuición sobre el fenómeno no basta para ubicar el máximo; hay que medirlo con los datos y la derivada.
