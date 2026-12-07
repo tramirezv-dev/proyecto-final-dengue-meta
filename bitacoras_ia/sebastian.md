@@ -188,11 +188,13 @@ Le pedí que revisara el repositorio para saber qué faltaba. Thomas me avisó q
 
 - El PDF de pendientes, que mandé al grupo. El reparto ya lo habíamos acordado antes; Claude lo organizó por persona.
 - La redacción de la celda de confrontación, que Claude me ayudó a escribir. El contenido sale de nuestra predicción a mano (la idea de las lluvias y la semana 48 eran nuestras) y de los resultados del cuaderno. Yo decidí qué comparar, verifiqué con las fotos que los datos de la predicción fueran correctos, revisé el texto y lo subí al cuaderno.
+- La corrección de la celda de Sofía «Qué pasa cuando t → ∞» (P6): a partir de lo que ella había escrito, Claude me propuso el texto con los dos límites escritos con fórmula, la ortografía corregida y «registros» en vez de «casos». Lo revisé, lo subí y le avisé a Sofía.
+- Las correcciones que Claude encontró al revisar el repositorio completo: aclarar en P5 que $t_0 \approx 20{,}2$ queda entre las semanas 20 y 21, corregir dos filas de la tabla de predicciones que no coincidían con los datos, agregar la incoherencia de nuestro dibujo (decisión 2) y cambiar «casos» por «registros» en el argumento de P3.
+
 **Qué corregí o rechacé:**
 
 - En el PDF, la confrontación de las predicciones estaba asignada a Thomas. Como yo ya había terminado mi parte y fui quien subió las fotos, decidí hacerla yo.
 - Al principio no tenía claro si había que dibujar una predicción nueva. Aclaramos que no: la predicción vale porque se hizo antes de ver los datos, y lo que faltaba era compararla con los resultados.
-- La corrección de la celda de Sofía «Qué pasa cuando t → ∞» (P6): a partir de lo que ella había escrito, Claude me propuso el texto con los dos límites escritos con fórmula, la ortografía corregida y «registros» en vez de «casos». Lo revisé, lo subí y le avisé a Sofía. También acepté las correcciones que Claude encontró al revisar el repositorio completo: aclarar en P5 que $t_0 \approx 20{,}2$ queda entre las semanas 20 y 21, corregir dos filas de la tabla de predicciones que no coincidían con los datos, agregar la incoherencia de nuestro dibujo (decisión 2) y cambiar «casos» por «registros» en el argumento de P3.
 
 **Qué aprendí:**
 
