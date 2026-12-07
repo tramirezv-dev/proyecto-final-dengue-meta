@@ -56,7 +56,7 @@ Cómo se verificó:
 - El cuaderno se ejecutó completo de arriba a abajo sin errores y pasaron las 15 revisiones de P2.
 - El RMSE y el R² de la logística coinciden con la referencia que calculó Sofía por su cuenta (253,7 y 0,9932).
 - La derivada a mano de la logística la hizo Sebastián (P4 ii); con ella se ve cómo cambia la velocidad de crecimiento de los registros acumulados.
-- Falta que yo lo corra en Colab.
+- El 7 de diciembre corrí el cuaderno completo en Colab, con la IA manejando mi Chrome mientras yo miraba: corrió hasta el anexo sin errores.
 
 Parte del proyecto que se benefició: P1, P2 y P3 del cuaderno, organización del repositorio.
 
@@ -81,7 +81,8 @@ Qué corregí o rechacé: nada, dejé las celdas como estaban.
 Cómo se verificó:
 - El cuaderno completo se ejecutó de arriba a abajo sin errores.
 - La IA comparó el valor de SymPy con la función d_logistica de P3: dan lo mismo (304,7427).
-- Falta que yo compruebe con calculadora el primer renglón de la tabla (C(21) − C(20) con el modelo, unos 304,6 registros) y que lo corra en Colab después de subirlo.
+- Falta que yo compruebe con calculadora el primer renglón de la tabla (C(21) − C(20) con el modelo, unos 304,6 registros).
+- El cuaderno ya corre completo en Colab (ver entrada 2).
 
 Parte del proyecto que se benefició: P4 (ii) y (iii).
 
