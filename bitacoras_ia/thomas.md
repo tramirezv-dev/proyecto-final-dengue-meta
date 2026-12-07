@@ -16,15 +16,15 @@ Resumen de la respuesta:
 - Escribió el código de P2: carga el CSV con ruta relativa, revisa columnas, vacíos, valores no numéricos, enteros, negativos, semanas fuera de 1 a 53, duplicadas, orden, total contra 20.190 y semanas faltantes, y calcula el acumulado.
 - Propuso una pregunta afinada como borrador para que el equipo la decida.
 
-Qué acepté: pendiente. Lo escribo después de leer el cuaderno completo.
+Qué acepté: la estructura de P1 y P2. En P1 dejé las variables (t en semanas, r(t) los registros nuevos de cada semana y C(t) los registros acumulados), los dominios y las condiciones para detectar datos inválidos. En P2 dejé el código que lee y revisa los datos del INS: semanas faltantes, semanas repetidas y que la suma dé el total.
 
-Qué corregí o rechacé: pendiente. Lo escribo después de leer el cuaderno completo.
+Qué corregí o rechacé: el equipo cambió los datos de 2026 por los de 2025, porque los de 2026 estaban incompletos y con un año cerrado el análisis es más confiable. La IA había escrito C(t) como "casos"; en la versión final dice "registros".
 
 Cómo se verificó:
 - La IA ejecutó el cuaderno sin el CSV y confirmó que se detiene con un mensaje claro.
 - La IA lo ejecutó con datos de prueba inventados solo para probar el código (no se guardaron en el proyecto): uno limpio y otro con errores a propósito (semana repetida, texto, registro negativo, semana 0, valor vacío, decimal). Las revisiones detectaron cada error.
 - Ese mismo día Nicol mandó el CSV (llegó como `sivigila_dengue_meta_2026_semanal_1.csv`). La IA lo copió a `datos/sivigila_dengue_meta_2026_semanal.csv` sin cambiarlo y corrió el cuaderno completo con los datos reales. Pasaron las 11 revisiones: 46 semanas, sin duplicadas ni faltantes, y la suma de 1 a 46 da 20.190, igual al tablero. El total de 1 a 44 es 19.980, y las semanas 45 y 46 (210 registros) quedan excluidas del análisis.
-- Falta que yo lo corra en Colab y compare tres o cuatro filas de la tabla con la captura del gráfico.
+- La comparación de filas con la captura del tablero de 2026 ya no aplica: la versión final usa 2025.
 
 Parte del proyecto que se benefició: P1 y P2 del cuaderno.
 
@@ -47,15 +47,16 @@ Resumen de la respuesta:
 
 Resultados de la logística: K = 9.461 ± 95 registros, r = 0,1289 ± 0,0041 por semana, t0 = 20,22 ± 0,29 semanas, RMSE = 253,7 registros y R² = 0,9932. Inflexión en la semana 20,2, con C'(t0) ≈ 305 registros por semana.
 
-Qué acepté: pendiente. Lo escribo después de revisar el cuaderno.
+Qué acepté: el ajuste logístico y sus parámetros: K = 9.461 registros (el techo del modelo), r = 0,129 por semana (qué tan rápido crece) y t0 = 20,2 semanas (la semana en que la curva crece más rápido). También la comparación con la Gompertz de Sofía.
 
-Qué corregí o rechacé: pendiente. Lo escribo después de revisar el cuaderno.
+Qué corregí o rechacé: no cambié nada del ajuste. La IA no escogió el modelo; lo decidió el equipo, según cuál representaba mejor el comportamiento de los datos.
 
 Cómo se verificó:
 - `python datos/limpieza.py` vuelve a producir el mismo congelado de Sofía (53 semanas, C(53) = 9.992).
 - El cuaderno se ejecutó completo de arriba a abajo sin errores y pasaron las 15 revisiones de P2.
 - El RMSE y el R² de la logística coinciden con la referencia que calculó Sofía por su cuenta (253,7 y 0,9932).
-- Falta que yo lo corra en Colab y revise a mano la derivada de la logística.
+- La derivada a mano de la logística la hizo Sebastián (P4 ii); con ella se ve cómo cambia la velocidad de crecimiento de los registros acumulados.
+- Falta que yo lo corra en Colab.
 
 Parte del proyecto que se benefició: P1, P2 y P3 del cuaderno, organización del repositorio.
 
@@ -73,9 +74,9 @@ Resumen de la respuesta:
 - Propuso la decisión 17 (valores de h) con sus alternativas.
 - Puso mis celdas entre la derivada a mano de Sebastián y P5, sin tocar las celdas de los demás.
 
-Qué acepté: pendiente, lo escribo yo después de revisar las celdas.
+Qué acepté: la verificación con SymPy y la tabla. La resta da cero porque las dos expresiones son la misma derivada, aunque una salió a mano y la otra del programa. La tabla con h = 1; 0,1; 0,01; 0,001; 0,0001 muestra cómo el cociente se acerca a C′(20) ≈ 304,74.
 
-Qué corregí o rechacé: pendiente, lo escribo yo después de revisar las celdas.
+Qué corregí o rechacé: nada, dejé las celdas como estaban.
 
 Cómo se verificó:
 - El cuaderno completo se ejecutó de arriba a abajo sin errores.
@@ -99,9 +100,9 @@ Resumen de la respuesta:
 - Hizo la página `visualizacion/index.html`: mapa animado, línea de tiempo, controles de reproducción, velocidad y semana, y panel con cifras.
 - Encontró algo que no sabíamos: el pico nacional fue en la semana 5 y el del Meta en la 21. El Meta no fue el origen del brote del país, así que la animación no muestra el dengue "saliendo" del Meta.
 
-Qué acepté: pendiente, lo escribo yo después de revisar la página.
+Qué acepté: los datos oficiales del INS en el mapa. Pedí cambios visuales: puntos rojos que se van acumulando con los registros y que cada departamento se levante al pasar el cursor.
 
-Qué corregí o rechacé: el prompt pedía mostrar cómo el dengue se extiende desde el Meta hacia otros departamentos. Con estos datos eso no se puede demostrar, así que la animación muestra la distribución por semana y avisa que no son rutas de contagio.
+Qué corregí o rechacé: rechacé que la animación muestre el dengue saliendo del Meta hacia otros departamentos, como pedía el prompt. Los datos no permiten demostrar que el brote nacional tenga ese origen; de hecho el pico del país fue en la semana 5 y el del Meta en la 21. La animación muestra la distribución por semana y avisa que no son rutas de contagio.
 
 Cómo se verificó:
 - El total nacional (120.564 registros) y el tamaño del archivo (78.631.203 bytes) coinciden con lo que anotó Nicol en `datos/FUENTES.md`.
@@ -124,13 +125,13 @@ Resumen de la respuesta:
 - Con los microdatos del Meta calculó los días entre inicio de síntomas y consulta: 8.872 de 9.992 registros (88,8 %) consultaron en 5 días o menos.
 - Lo puso en tres lugares: un anexo al final del cuaderno, una sección en la animación y un guion para mi exposición.
 
-Qué acepté: pendiente, lo escribo yo después de revisar.
+Qué acepté: la división de los biomarcadores en dos grupos (confirmar el dengue y vigilar la gravedad); NS1 y RT-PCR para detectar el virus al comienzo e IgM para los anticuerpos después; plaquetas y hematocrito como signos de gravedad.
 
-Qué corregí o rechacé: pendiente, lo escribo yo después de revisar.
+Qué corregí o rechacé: voy a explicar que los días de cada prueba son una guía: dependen de cómo evoluciona cada paciente y del protocolo que se use. Por ejemplo, el INS corta en 5 y 6 días y el CDC habla de hasta 7 días para NS1.
 
 Cómo se verificó:
 - El conteo del cuaderno y el de la animación dan lo mismo para el Meta (8.872 registros en 5 días o menos).
 - Las reglas médicas vienen de las fuentes citadas; los números de los ejercicios son de práctica.
-- Falta que yo lea el protocolo del INS, página 10.
+- Falta que yo lea en el protocolo del INS la página del corte de 5 y 6 días.
 
 Parte del proyecto que se benefició: anexo del cuaderno y socialización.
